@@ -1,10 +1,17 @@
 {
   "theme": "Космос",
-  "greeting": "Угадаешь число от 1 до 100?",
+  "greeting": "Выбери режим: classic или quick",
   "modes": {
     "classic": {
       "min": 1,
       "max": 100,
+      "higher": "больше",
+      "lower": "меньше",
+      "win": "угадал!"
+    },
+    "quick": {
+      "min": 1,
+      "max": 10,
       "higher": "больше",
       "lower": "меньше",
       "win": "угадал!"
