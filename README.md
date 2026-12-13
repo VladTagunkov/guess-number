@@ -9,3 +9,5 @@
 ### Полная ссылка на файл
 
 https://github.com/VladTagunkov/javarush_git/blob/main/docs/game.json
+
+### Справка
