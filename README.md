@@ -15,4 +15,6 @@
 
 https://github.com/VladTagunkov/javarush_git/blob/main/docs/game.json
 
+## Игра в действии
 
+![партия игры](images/screenshot.png)
