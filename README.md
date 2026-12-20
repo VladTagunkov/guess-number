@@ -12,6 +12,8 @@
 
 - `npm install` — один раз, ставит сборщик; `npm start` — собрать и сыграть в терминале; `npm test` — проверить игру.
 
+[Сыграть в браузере](https://VladTagunkov.github.io/guess-number/)
+
 ## Как запустить
 ```bash
    npm install
