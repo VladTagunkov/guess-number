@@ -51,3 +51,5 @@ flowchart LR
 
 ## Что сломалось и как починил
 - **Пропали один коммита.** Вместо `git reset --hard HEAD` набрал `HEAD~1` — ушли и тема, и новые подсказки. Нашёл их в `git reflog` и вернул `git reset --hard HEAD@{0}`.
+
+![Режимы игры](images/modes.png)
