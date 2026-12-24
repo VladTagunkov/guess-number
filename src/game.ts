@@ -16,7 +16,7 @@ export function parseGame(text: string): Game {
 
 export function checkGame(data: unknown): Game {
   const g = data as Game;
-  if (!g || typeof g !== "object") throw new Error("docs/game.json: ожидается объект в фигурных скобках");
+  if (!g || typeof g !== "object") throw new Error("docs/game.json: ожидается объект в фигурных скобках.");
   for (const key of ["theme", "greeting"] as const) {
     if (typeof g[key] !== "string" || g[key].trim() === "") throw new Error(`docs/game.json: пустое или пропущенное поле "${key}"`);
   }
