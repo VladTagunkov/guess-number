@@ -13,10 +13,13 @@ test("тексты игры: docs/game.json правильный, режимы �
 });
 
 test("логика игры: ответы на догадку и загаданное число", () => {
-  const mode = { min: 1, max: 10, higher: "выше", lower: "ниже", win: "да" };
+  const mode = { min: 1, max: 10, higher: "выше", lower: "ниже", warmer: "теплее", colder: "холоднее", same: "так же", win: "да" };
   assert.equal(hint(mode, 5, 3), "выше");
   assert.equal(hint(mode, 5, 8), "ниже");
   assert.equal(hint(mode, 5, 5), "да");
+  assert.equal(hint(mode, 5, 4, 3), "выше; теплее");
+  assert.equal(hint(mode, 5, 2, 4), "выше; холоднее");
+  assert.equal(hint(mode, 5, 7, 3), "ниже; так же");
   assert.equal(secretFor(mode, () => 0), 1);
   assert.equal(secretFor(mode, () => 0.9999), 10);
   assert.equal(parseGuess(" 7 "), 7);

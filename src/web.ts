@@ -17,11 +17,13 @@ $("choose").hidden = false;
 let mode: Mode;
 let secret = 0;
 let tries = 0;
+let previousGuess: number | undefined;
 
 function start(name: string) {
   mode = game.modes[name];
   secret = secretFor(mode);
   tries = 0;
+  previousGuess = undefined;
   $("range").textContent = `Режим ${name}: число от ${mode.min} до ${mode.max}.`;
   $("answer").textContent = "";
   $("play").hidden = false;
@@ -51,6 +53,7 @@ $("play").onsubmit = (e) => {
     input.disabled = true;
     return;
   }
-  $("answer").textContent = hint(mode, secret, guess);
+  $("answer").textContent = hint(mode, secret, guess, previousGuess);
+  previousGuess = guess;
   input.focus();
 };

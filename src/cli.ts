@@ -29,17 +29,19 @@ const mode = game.modes[name];
 const secret = secretFor(mode);
 console.log(`Режим ${name}: число от ${mode.min} до ${mode.max}.`);
 
+let previousGuess: number | undefined;
 for (let tries = 1; ; ) {
   const guess = parseGuess(await rl.question("Ваша догадка: "));
   if (guess === null) {
     console.log(`Нужно целое число от ${mode.min} до ${mode.max}.`);
     continue;
   }
-  console.log(hint(mode, secret, guess));
+  console.log(hint(mode, secret, guess, previousGuess));
   if (guess === secret) {
     console.log(`Попыток: ${tries}.`);
     break;
   }
+  previousGuess = guess;
   tries++;
 }
 rl.removeAllListeners("close");

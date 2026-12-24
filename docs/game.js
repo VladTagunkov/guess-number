@@ -27,7 +27,7 @@ export function checkGame(data) {
         if (!Number.isInteger(m.min) || !Number.isInteger(m.max) || m.min >= m.max) {
             throw new Error(`docs/game.json: в режиме "${name}" min и max — целые числа, min меньше max`);
         }
-        for (const key of ["higher", "lower", "win"]) {
+        for (const key of ["higher", "lower", "warmer", "colder", "same", "win"]) {
             if (typeof m[key] !== "string" || m[key].trim() === "") {
                 throw new Error(`docs/game.json: в режиме "${name}" пустое или пропущенное сообщение "${key}"`);
             }
@@ -35,13 +35,17 @@ export function checkGame(data) {
     }
     return g;
 }
-// Ответ на догадку: больше, меньше или угадал.
-export function hint(mode, secret, guess) {
-    if (guess < secret)
-        return mode.higher;
-    if (guess > secret)
-        return mode.lower;
-    return mode.win;
+// Ответ на догадку: направление, победа и изменение расстояния до числа.
+export function hint(mode, secret, guess, previousGuess) {
+    if (guess === secret)
+        return mode.win;
+    const direction = guess < secret ? mode.higher : mode.lower;
+    if (previousGuess === undefined)
+        return direction;
+    const distance = Math.abs(secret - guess);
+    const previousDistance = Math.abs(secret - previousGuess);
+    const temperature = distance < previousDistance ? mode.warmer : distance > previousDistance ? mode.colder : mode.same;
+    return `${direction}; ${temperature}`;
 }
 // Загаданное число режима: целое от min до max включительно.
 export function secretFor(mode, random = Math.random) {
